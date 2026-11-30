@@ -9,9 +9,9 @@ export default function FeedbackSent() {
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#F4F6FB] px-4">
             <Card
                 role="status"
-                className="w-full max-w-md rounded-[28px] border border-[#E2E6F2] bg-white p-2 shadow-[0_24px_48px_-16px_rgba(67,56,202,0.22)]"
+                className="w-full max-w-md rounded-[28px] border border-[#E2E6F2] bg-white p-7 shadow-[0_24px_48px_-16px_rgba(67,56,202,0.22)]"
             >
-                <CardHeader className="flex items-center gap-4">
+                <CardHeader className="flex flex-col items-center gap-4">
                     <div
                         aria-hidden="true"
                         className="flex h-14 w-14 items-center justify-center rounded-full bg-[#BDEBD3]"
