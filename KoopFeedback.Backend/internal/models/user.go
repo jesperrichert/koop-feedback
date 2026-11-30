@@ -1,8 +1,6 @@
 package models
 
 import (
-	"strconv"
-
 	"koopfeedback.de/internal/dto"
 )
 
@@ -33,7 +31,7 @@ func (u *UserModel) ToDto() dto.UserDto {
 	}
 
 	return dto.UserDto{
-		ID:           strconv.Itoa(int(u.ID)),
+		ID:           u.ID,
 		Name:         u.Name,
 		HasSubmitted: u.HasSubmitted,
 		IsHost:       u.IsHost,

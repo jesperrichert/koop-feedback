@@ -1,14 +1,47 @@
-###
-POST http://localhost:4000/api/v2/session/feedback
-Authorization: 16aa3414-a401-42fd-8cb5-90ba03d030ee
+@host = http://localhost:3000
+@baseUrl = {{host}}/api/v2/session
+
+### Create session
+POST {{baseUrl}}
+Content-Type: application/json
 
 {
-    "Feedback": [
+    "host_name": "Host"
+}
+
+### Join session (as User)
+POST {{baseUrl}}/join
+Content-Type: application/json
+
+{
+    "Code": 87093,
+    "Name": "Teilnehmer"
+}
+
+### Get session (Self, Session, Users)
+GET {{baseUrl}}
+Authorization: {{authId}}
+
+### Start session (as Host)
+POST {{baseUrl}}/start
+Authorization: {{authId}}
+
+### Post feedback for session
+# type: 0 = normal, 1 = positive
+POST {{baseUrl}}/feedback
+Authorization: {{authId}}
+Content-Type: application/json
+
+{
+    "feedback": [
         {
-            "Id": 1,
-            "Type": 0,
-            "Description": "fgfggffgfgfgfggf",
-            "UserId": 39
+            "user_id": 25,
+            "type": 0,
+            "description": "example feedback"
         }
     ]
 }
+
+### End session (as Host)
+POST {{baseUrl}}/end
+Authorization: {{authId}}

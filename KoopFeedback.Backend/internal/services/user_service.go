@@ -50,28 +50,30 @@ func (s *UserService) Delete(authId string, otherUserId uint) int {
 	isSelf := util.IsSameUser(s.DB, authId, otherUserId)
 	isHost := util.IsUserHostByUserId(s.DB, otherUserId)
 	actingUser := util.GetUserFromAuthId(s.DB, authId)
+	isSameSession := util.IsUserSameSession(s.DB, actingUser.ID, otherUserId)
 
-	if isSelf || isHost || !actingUser.IsHost {
+	if isSelf || isHost || !actingUser.IsHost || !isSameSession {
 		return http.StatusForbidden
 	}
 
-	user, err := gorm.G[models.UserModel](s.DB).Preload("APIAccess", nil).Where("id = ?", otherUserId).First(context.Background())
+	user, err := gorm.G[models.UserModel](s.DB).Preload("Feedback", nil).Preload("APIAccess", nil).Where("id = ?", otherUserId).First(context.Background())
 	if err != nil {
 		return http.StatusNotFound
 	}
 
+	s.DB.Delete(&user.Feedback)
 	s.DB.Delete(&user.APIAccess)
 	s.DB.Delete(&user)
 
 	return http.StatusOK
 }
 
-func (s *UserService) Get(userId uint) (*models.UserModel, int) {
-	user, err := gorm.G[models.UserModel](s.DB).Preload("Session", nil).Where("id = ?", userId).First(context.Background())
+func (s *UserService) Get(authid string) (*models.UserModel, int) {
+	user, err := gorm.G[models.APIAccessModel](s.DB).Preload("User", nil).Where("token = ?", authid).First(context.Background())
 	if err != nil {
 		return nil, http.StatusNotFound
 	}
-	return &user, http.StatusOK
+	return user.User, http.StatusOK
 }
 
 func (s *UserService) Logout(userId uint) int {

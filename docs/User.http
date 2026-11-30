@@ -1,0 +1,19 @@
+@host = http://localhost:3000
+@baseUrl = {{host}}/api/v2/user
+@userId = 28
+
+### Get user feedback (only your feedback)
+GET {{baseUrl}}/feedback
+Authorization: {{authId}}
+
+### Get user (self)
+GET {{baseUrl}}
+Authorization: {{authId}}
+
+### Delete user from session (as Host)
+DELETE {{baseUrl}}/{{userId}}
+Authorization: {{authId}}
+
+### Logout (Delete own user Data)
+DELETE {{baseUrl}}/logout
+Authorization: {{authId}}

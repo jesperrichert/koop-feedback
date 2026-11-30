@@ -155,7 +155,7 @@ func (s *SessionService) AddFeedback(userId uint, feedbackDto []dto.FeedbackDto)
 	for i := range feedbackDto {
 		f := feedbackDto[i]
 
-		isSameSession := util.HasUserSameSession(s.DB, userId, f.UserId)
+		isSameSession := util.IsUserSameSession(s.DB, userId, f.UserId)
 		isSelf := util.IsSameUser(s.DB, authUser.APIAccess.Token, f.UserId)
 		if isSelf ||
 			!isSameSession {

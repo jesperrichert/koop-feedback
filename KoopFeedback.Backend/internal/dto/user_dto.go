@@ -1,7 +1,7 @@
 package dto
 
 type UserDto struct {
-	ID           string        `json:"id"`
+	ID           uint          `json:"id"`
 	Name         string        `json:"name"`
 	HasSubmitted bool          `json:"has_submitted"`
 	IsHost       bool          `json:"is_host"`
