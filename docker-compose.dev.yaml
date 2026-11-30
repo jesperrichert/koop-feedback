@@ -20,7 +20,7 @@ services:
       context: .
       dockerfile: Dockerfile
     container_name: koop-feedback
-    image: ghcr.io/jesperrichert/koop-feedback:latest
+    image: ghcr.io/jesperrichert/koop-feedback.de:latest
     depends_on:
       postgres:
         condition: service_healthy
